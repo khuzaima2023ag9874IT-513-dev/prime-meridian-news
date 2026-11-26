@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+/*
+ * Phase 0 placeholder tokens. The real design system (fonts, light/dark themes,
+ * brand accent) is chosen and built in Phase 2.
+ */
+:root {
+  --color-bg: #faf9f6;
+  --color-fg: #1a1a19;
+  --color-muted: #5c5b57;
+  --color-focus: #1d4ed8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #141413;
+    --color-fg: #ecebe7;
+    --color-muted: #a9a8a2;
+    --color-focus: #93b4ff;
+  }
+}
+
+@theme {
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+html {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  padding: 0.5rem 1rem;
+  background: var(--color-fg);
+  color: var(--color-bg);
+  z-index: 50;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

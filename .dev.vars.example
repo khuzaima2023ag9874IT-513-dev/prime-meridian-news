@@ -1,0 +1,22 @@
+# Copy to .dev.vars for `pnpm preview` (the app running inside Wrangler / workerd).
+# Never commit .dev.vars. Remote secrets: `pnpm wrangler secret put NAME`.
+
+# Tells OpenNext which .env file Next.js should load inside Wrangler.
+NEXTJS_ENV=development
+
+# Same server-only values as .env.local (see .env.example for what each one is).
+APP_ENV=development
+DATABASE_URL=
+BETTER_AUTH_SECRET=
+BETTER_AUTH_URL=http://localhost:8787
+SUPERADMIN_EMAIL=
+SUPERADMIN_INITIAL_PASSWORD=
+RESEND_API_KEY=
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+R2_ACCOUNT_ID=
+R2_ACCESS_KEY_ID=
+R2_SECRET_ACCESS_KEY=
+INDEXNOW_KEY=
+GA4_SERVICE_ACCOUNT_JSON=
+VAPID_PRIVATE_KEY=
+CACHE_PURGE_API_TOKEN=

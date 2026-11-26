@@ -1,0 +1,31 @@
+# dependencies
+node_modules/
+
+# Next.js / OpenNext / Wrangler build output
+.next/
+.open-next/
+.wrangler/
+out/
+build/
+next-env.d.ts
+*.tsbuildinfo
+
+# secrets — never commit (A3 rule 6)
+.env
+.env.local
+.env.*.local
+.dev.vars
+.dev.vars.*
+!.env.example
+!.dev.vars.example
+
+# tests
+coverage/
+playwright-report/
+test-results/
+
+# OS / editor
+.DS_Store
+*.log
+.vscode/*
+!.vscode/extensions.json

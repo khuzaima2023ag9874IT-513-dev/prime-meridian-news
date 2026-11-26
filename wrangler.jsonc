@@ -1,0 +1,56 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Staging worker on workers.dev. Production gets its own "env" block in Phase 11.
+  "name": "newsroom-staging",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-25",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS",
+  },
+  "observability": {
+    "enabled": true,
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "newsroom-staging",
+    },
+  ],
+  // Next.js incremental (page) cache: Workers KV (free plan, no card needed).
+  // The "kv_namespaces" entry is added by:
+  //   pnpm wrangler kv namespace create newsroom-next-cache --binding NEXT_INC_CACHE_KV --update-config
+  // Switch to R2 once it is enabled on the account (ADR 0001, addendum).
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "NEXT_CACHE_DO_QUEUE",
+        "class_name": "DOQueueHandler",
+      },
+      {
+        "name": "NEXT_TAG_CACHE_DO_SHARDED",
+        "class_name": "DOShardedTagCache",
+      },
+    ],
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["DOQueueHandler", "DOShardedTagCache"],
+    },
+  ],
+  // Non-secret variables. Secrets go in .dev.vars locally and `wrangler secret put` remotely.
+  "vars": {
+    "NEXT_PUBLIC_SITE_NAME": "[SITE_NAME]",
+    "APP_ENV": "staging",
+  },
+  "kv_namespaces": [
+    {
+      "binding": "NEXT_INC_CACHE_KV",
+      "id": "b6bd92811b744c518d0a36c162b0a8d2",
+    },
+  ],
+}
