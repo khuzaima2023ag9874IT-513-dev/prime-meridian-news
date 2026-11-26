@@ -70,7 +70,7 @@ Next image optimizer off until the Phase 3 loader.
   If Windows builds break later, deploy from GitHub Actions (Linux) instead.
 - Yellow "internal Durable Objects … will not work in local development" warnings in
   `next dev`/`next build` are expected.
-- A0 project values are still placeholders (`[SITE_NAME]`, `[DOMAIN]`, …).
+- SITE_NAME set to "Prime Meridian News" (2026-11-26). Other A0 values are still placeholders (`[DOMAIN]`, …).
 - OpenNext and Cloudflare docs disagree on `proxy.ts` support (ADR 0001) — avoided for now.
 
 ## Manual steps for the owner

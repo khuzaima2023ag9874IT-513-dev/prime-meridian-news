@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-International news platform. Full spec: `docs/MASTER_PROMPT.md`. Status: `PROGRESS.md`.
+Prime Meridian News — international news platform. Full spec: `docs/MASTER_PROMPT.md`. Status: `PROGRESS.md`.
 **Current phase: 0 — Setup and checks.** Work only on the phase the owner names.
 
 ## Commands

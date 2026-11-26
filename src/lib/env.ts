@@ -47,7 +47,7 @@ export const serverEnvSchema = z.object({
 
 export const publicEnvSchema = z.object({
   NEXT_PUBLIC_SITE_URL: url.default("http://localhost:3000"),
-  NEXT_PUBLIC_SITE_NAME: z.string().min(1).default("[SITE_NAME]"),
+  NEXT_PUBLIC_SITE_NAME: z.string().min(1).default("Prime Meridian News"),
   // Phase 1
   NEXT_PUBLIC_TURNSTILE_SITE_KEY: z.string().optional(),
   // Phase 3
